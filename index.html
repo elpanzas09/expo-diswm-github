@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Guía sencilla sobre GitHub, repositorios y publicación de páginas web con GitHub Pages."
+    />
+    <title>GitHub y GitHub Pages | Guía práctica</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="hero" id="inicio">
+      <nav class="nav container" aria-label="Navegación principal">
+        <a class="brand" href="#inicio"
+          ><span class="brand-mark">GH</span> Guía GitHub</a
+        >
+        <div class="nav-links">
+          <a href="#github">GitHub</a>
+          <a href="#repositorio">Repositorios</a>
+          <a href="#pages">GitHub Pages</a>
+          <a href="#publicar">Publicar</a>
+        </div>
+      </nav>
+      <div class="hero-content container">
+        <p class="eyebrow">GUÍA PRÁCTICA · DESARROLLO WEB</p>
+        <h1>De tus archivos<br /><span>a una web en Internet.</span></h1>
+        <p class="hero-copy">
+          Conoce cómo GitHub permite guardar proyectos y cómo GitHub Pages ayuda
+          a publicar y compartir sitios web.
+        </p>
+        <a class="button" href="#github"
+          >Explorar la guía <span aria-hidden="true">→</span></a
+        >
+        <div class="hero-note">Una explicación sencilla, paso a paso.</div>
+      </div>
+      <div class="hero-decoration" aria-hidden="true">&lt;/&gt;</div>
+    </header>
+
+    <main>
+      <section class="section container" id="github">
+        <div class="section-heading">
+          <p class="eyebrow">01 · CONCEPTO</p>
+          <h2>¿Qué es GitHub?</h2>
+          <p>
+            GitHub es una plataforma en línea que permite almacenar proyectos,
+            organizar sus archivos y colaborar con otras personas. Se utiliza
+            mucho en el desarrollo de software.
+          </p>
+        </div>
+        <div class="two-column">
+          <div class="image-frame">
+            <img
+              src="./img/github.png"
+              alt="Imagen o logotipo de GitHub"
+              onerror="
+                this.hidden = true;
+                this.nextElementSibling.hidden = false;
+              "
+            />
+          </div>
+          <div class="info-panel">
+            <h3>¿Para qué se utiliza?</h3>
+            <ul class="check-list">
+              <li>Guardar el código y los archivos de un proyecto.</li>
+              <li>Registrar los cambios que se realizan.</li>
+              <li>Trabajar en equipo y compartir proyectos.</li>
+              <li>Mantener una copia del proyecto en línea.</li>
+            </ul>
+            <p class="small-note">
+              Git es el sistema de control de versiones; GitHub es una
+              plataforma que utiliza Git para alojar y colaborar en proyectos.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-soft" id="repositorio">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">02 · ORGANIZACIÓN</p>
+            <h2>¿Qué es un repositorio?</h2>
+            <p>
+              Un repositorio es un espacio donde se almacenan los archivos de un
+              proyecto y el historial de los cambios realizados en él.
+            </p>
+          </div>
+          <div class="cards">
+            <article class="card">
+              <div class="card-number">01</div>
+              <h3>Archivos</h3>
+              <p>
+                Puede contener documentos, imágenes, código HTML, hojas de
+                estilo CSS y otros recursos.
+              </p>
+            </article>
+            <article class="card">
+              <div class="card-number">02</div>
+              <h3>Commits</h3>
+              <p>
+                Son registros de cambios guardados en el repositorio. Cada uno
+                puede incluir un mensaje que explica qué se modificó.
+              </p>
+            </article>
+            <article class="card">
+              <div class="card-number">03</div>
+              <h3>Ramas</h3>
+              <p>
+                Permiten trabajar en distintas versiones o líneas de desarrollo
+                sin modificar directamente otra rama.
+              </p>
+            </article>
+          </div>
+          <div class="image-frame wide-image">
+            <img
+              src="./img/repositorio.png"
+              alt="Ejemplo de un repositorio de GitHub"
+              onerror="
+                this.hidden = true;
+                this.nextElementSibling.hidden = false;
+              "
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="section container" id="pages">
+        <div class="section-heading">
+          <p class="eyebrow">03 · ALOJAMIENTO WEB</p>
+          <h2>¿Qué es GitHub Pages?</h2>
+          <p>
+            GitHub Pages es un servicio de alojamiento que publica sitios web
+            estáticos directamente desde un repositorio de GitHub. Así, otras
+            personas pueden visitar la página mediante un enlace.
+          </p>
+        </div>
+        <div class="two-column reverse">
+          <div class="info-panel dark-panel">
+            <h3>¿Qué puede publicar?</h3>
+            <p>
+              Puede alojar sitios construidos con tecnologías del lado del
+              cliente, como:
+            </p>
+            <div class="tech-tags">
+              <span>HTML</span><span>CSS</span><span>JavaScript</span>
+            </div>
+            <p class="small-note">
+              GitHub Pages no ejecuta aplicaciones de servidor como PHP ni
+              administra por sí solo una base de datos.
+            </p>
+          </div>
+          <div class="image-frame">
+            <img
+              src="./img/github pages.png"
+              alt="Imagen de GitHub Pages"
+              onerror="
+                this.hidden = true;
+                this.nextElementSibling.hidden = false;
+              "
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-soft" id="publicar">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">04 · PROCEDIMIENTO</p>
+            <h2>¿Cómo publicar una página web?</h2>
+            <p>
+              Para realizar una publicación básica desde una rama, se puede
+              seguir este procedimiento:
+            </p>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <span>1</span>
+              <div>
+                <h3>Crear un repositorio</h3>
+                <p>
+                  Inicia sesión en GitHub, crea un repositorio y asígnale un
+                  nombre.
+                </p>
+              </div>
+            </article>
+            <article class="step">
+              <span>2</span>
+              <div>
+                <h3>Preparar los archivos</h3>
+                <p>
+                  Organiza el proyecto y asegúrate de incluir un archivo
+                  principal llamado <code>index.html</code>.
+                </p>
+              </div>
+            </article>
+            <article class="step">
+              <span>3</span>
+              <div>
+                <h3>Subir los archivos</h3>
+                <p>
+                  En el repositorio, utiliza <em>Add file → Upload files</em>,
+                  selecciona los archivos y confirma con
+                  <em>Commit changes</em>.
+                </p>
+              </div>
+            </article>
+            <article class="step">
+              <span>4</span>
+              <div>
+                <h3>Activar GitHub Pages</h3>
+                <p>
+                  Abre <em>Settings → Pages</em>. En la fuente, selecciona
+                  <em>Deploy from a branch</em>, elige la rama
+                  <code>main</code> y la carpeta <code>/(root)</code>. Guarda
+                  los cambios.
+                </p>
+              </div>
+            </article>
+            <article class="step">
+              <span>5</span>
+              <div>
+                <h3>Visitar y compartir</h3>
+                <p>
+                  Cuando termine el despliegue, entra en
+                  <em>Settings → Pages</em> y pulsa <em>Visit site</em> para
+                  abrir y compartir el enlace.
+                </p>
+              </div>
+            </article>
+          </div>
+          <div class="image-frame wide-image">
+            <img
+              src="./img/pages-configurations.png"
+              alt="Configuración de GitHub Pages en un repositorio"
+              onerror="
+                this.hidden = true;
+                this.nextElementSibling.hidden = false;
+              "
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="section container" id="compartir">
+        <div class="closing-card">
+          <p class="eyebrow">05 · RESULTADO</p>
+          <h2>Tu proyecto, disponible para compartir.</h2>
+          <p>
+            Después de publicarse, el sitio tendrá una dirección web que puedes
+            enviar a otras personas. Si realizas cambios en la rama y carpeta
+            configuradas, GitHub Pages puede volver a desplegar el sitio.
+          </p>
+          <div class="url-example">
+            https://usuario.github.io/nombre-del-repositorio/
+          </div>
+          <p class="small-note">
+            La dirección es un ejemplo: el enlace real depende del nombre de
+            usuario y del repositorio.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>Guía práctica: GitHub y GitHub Pages</span>
+        <a href="#inicio">Volver al inicio ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>
