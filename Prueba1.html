@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>¡Funcionó! ✨</title>
+    <!-- Tailwind CSS para utilidades rápidas y responsividad -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente moderna Inter desde Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Librería Canvas Confetti para explosiones realistas -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+    <style>
+      /* Configuración base y tipografía */
+      * {
+        box-sizing: border-box;
+        user-select: none; /* Evita selección accidental al hacer múltiples clics rápidos */
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #0f172a;
+        position: relative;
+      }
+
+      /* Fondo degradado animado fluido */
+      .animated-bg {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        background: linear-gradient(
+          -45deg,
+          #0f172a,
+          #1e1b4b,
+          #311042,
+          #064e3b,
+          #1e3a8a
+        );
+        background-size: 400% 400%;
+        animation: gradientFlow 15s ease infinite;
+      }
+
+      @keyframes gradientFlow {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* Orbes luminosos flotantes en el fondo para mayor profundidad */
+      .orb {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.6;
+        z-index: 1;
+        pointer-events: none;
+        animation: floatOrb 20s infinite alternate ease-in-out;
+      }
+
+      .orb-1 {
+        width: 45vw;
+        height: 45vw;
+        max-width: 500px;
+        max-height: 500px;
+        background: radial-gradient(circle, #ec4899, #8b5cf6);
+        top: -10%;
+        left: -10%;
+        animation-duration: 18s;
+      }
+
+      .orb-2 {
+        width: 40vw;
+        height: 40vw;
+        max-width: 450px;
+        max-height: 450px;
+        background: radial-gradient(circle, #06b6d4, #3b82f6);
+        bottom: -10%;
+        right: -10%;
+        animation-duration: 22s;
+        animation-delay: -5s;
+      }
+
+      .orb-3 {
+        width: 30vw;
+        height: 30vw;
+        max-width: 350px;
+        max-height: 350px;
+        background: radial-gradient(circle, #10b981, #eab308);
+        top: 40%;
+        left: 55%;
+        opacity: 0.35;
+        animation-duration: 25s;
+        animation-delay: -10s;
+      }
+
+      @keyframes floatOrb {
+        0% {
+          transform: translate(0, 0) scale(1);
+        }
+        50% {
+          transform: translate(6vw, 8vh) scale(1.15);
+        }
+        100% {
+          transform: translate(-5vw, -4vh) scale(0.95);
+        }
+      }
+
+      /* Canvas sutil de partículas ambientales */
+      #ambient-canvas {
+        position: fixed;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+      }
+
+      /* Tarjeta Glassmorphism */
+      .glass-card {
+        position: relative;
+        z-index: 10;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow:
+          0 25px 50px -12px rgba(0, 0, 0, 0.5),
+          inset 0 1px 1px rgba(255, 255, 255, 0.3);
+        transition:
+          transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 0.35s ease;
+      }
+
+      .glass-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(255, 255, 255, 0.32);
+        box-shadow:
+          0 35px 60px -15px rgba(0, 0, 0, 0.6),
+          0 0 40px rgba(139, 92, 246, 0.2),
+          inset 0 1px 1px rgba(255, 255, 255, 0.4);
+      }
+
+      /* Animación de entrada de la tarjeta */
+      .entrance-anim {
+        animation: cardEntrance 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @keyframes cardEntrance {
+        0% {
+          opacity: 0;
+          transform: scale(0.88) translateY(30px);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      /* Texto con degradado vibrante */
+      .gradient-text {
+        background: linear-gradient(
+          135deg,
+          #ffffff 15%,
+          #e0e7ff 45%,
+          #f472b6 80%,
+          #fde047 100%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        background-size: 200% auto;
+        animation: shineText 6s linear infinite;
+      }
+
+      @keyframes shineText {
+        to {
+          background-position: 200% center;
+        }
+      }
+
+      /* Botón interactivo con brillo y rebote */
+      .celebrate-btn {
+        background: linear-gradient(
+          135deg,
+          #6366f1 0%,
+          #ec4899 50%,
+          #f59e0b 100%
+        );
+        background-size: 200% 200%;
+        transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        box-shadow: 0 10px 25px -5px rgba(236, 72, 153, 0.5);
+      }
+
+      .celebrate-btn:hover {
+        background-position: right center;
+        transform: scale(1.05);
+        box-shadow: 0 15px 30px -5px rgba(236, 72, 153, 0.7);
+      }
+
+      .celebrate-btn:active {
+        transform: scale(0.95);
+      }
+
+      /* Onda expansiva (Ripple) al hacer clic en pantalla */
+      .click-ripple {
+        position: fixed;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.6);
+        transform: translate(-50%, -50%) scale(0);
+        pointer-events: none;
+        z-index: 5;
+        animation: rippleEffect 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @keyframes rippleEffect {
+        to {
+          transform: translate(-50%, -50%) scale(1);
+          opacity: 0;
+        }
+      }
+
+      /* Icono de check animado */
+      .check-badge {
+        animation: pulseGlow 3s infinite ease-in-out;
+      }
+
+      @keyframes pulseGlow {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+        }
+        50% {
+          box-shadow: 0 0 0 14px rgba(16, 185, 129, 0);
+        }
+      }
+    </style>
+  </head>
+  <body class="p-4 sm:p-6">
+    <!-- Capa 1: Fondo degradado en movimiento -->
+    <div class="animated-bg"></div>
+
+    <!-- Capa 2: Orbes luminosos difuminados -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Capa 3: Partículas flotantes sutiles en Canvas -->
+    <canvas id="ambient-canvas"></canvas>
+
+    <!-- Capa 4: Contenedor Central Glassmorphism -->
+    <main
+      class="glass-card entrance-anim w-full max-w-lg rounded-3xl p-8 sm:p-12 text-center"
+    >
+      <!-- Insignia superior de éxito -->
+      <div
+        class="check-badge mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-300"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-9 w-9"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2.5"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M5 13l4 4L19 7"
+          />
+        </svg>
+      </div>
+
+      <!-- Título Principal -->
+      <h1
+        class="gradient-text text-5xl sm:text-7xl font-black tracking-tight mb-4 pb-1"
+      >
+        ¡Funcionó!
+      </h1>
+
+      <!-- Subtítulo minimalista -->
+      <p
+        class="text-slate-200/90 text-base sm:text-lg font-normal leading-relaxed mb-8 max-w-sm mx-auto"
+      >
+        Todo está en marcha y operando a la perfección. Haz clic en cualquier
+        lugar para celebrar.
+      </p>
+
+      <!-- Botón interactivo de celebración -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button
+          id="celebrate-btn"
+          type="button"
+          class="celebrate-btn w-full sm:w-auto px-8 py-4 rounded-2xl text-white font-semibold text-base sm:text-lg tracking-wide flex items-center justify-center gap-2.5 cursor-pointer"
+        >
+          <span>🎉</span>
+          <span>¡Celebrar de nuevo!</span>
+        </button>
+      </div>
+
+      <!-- Contador discreto de celebraciones -->
+      <div
+        class="mt-8 pt-6 border-t border-white/10 flex items-center justify-center gap-2 text-xs sm:text-sm text-slate-300/70"
+      >
+        <span
+          class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping"
+        ></span>
+        <span
+          >Sistema activo •
+          <strong id="click-counter" class="text-white font-semibold">1</strong>
+          celebración</span
+        >
+      </div>
+    </main>
+
+    <script>
+      // ==========================================
+      // 1. SISTEMA DE PARTÍCULAS AMBIENTALES (CANVAS)
+      // ==========================================
+      const canvas = document.getElementById("ambient-canvas");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      class AmbientParticle {
+        constructor() {
+          this.reset(true);
+        }
+
+        reset(initial = false) {
+          this.x = Math.random() * canvas.width;
+          this.y = initial ? Math.random() * canvas.height : canvas.height + 10;
+          this.size = Math.random() * 2.5 + 0.8;
+          this.speedY = -(Math.random() * 0.4 + 0.15);
+          this.speedX = (Math.random() - 0.5) * 0.3;
+          this.opacity = Math.random() * 0.5 + 0.15;
+        }
+
+        update() {
+          this.y += this.speedY;
+          this.x += this.speedX;
+          if (this.y < -10) {
+            this.reset(false);
+          }
+        }
+
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+          ctx.fill();
+        }
+      }
+
+      function initParticles() {
+        resizeCanvas();
+        particles = [];
+        const particleCount = Math.min(Math.floor(window.innerWidth / 18), 75);
+        for (let i = 0; i < particleCount; i++) {
+          particles.push(new AmbientParticle());
+        }
+      }
+
+      function animateAmbient() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particles) {
+          p.update();
+          p.draw();
+        }
+        requestAnimationFrame(animateAmbient);
+      }
+
+      window.addEventListener("resize", initParticles);
+
+      // ==========================================
+      // 2. SISTEMA DE CONFETI E INTERACCIONES
+      // ==========================================
+      let celebrations = 1;
+      const counterEl = document.getElementById("click-counter");
+      const celebrateBtn = document.getElementById("celebrate-btn");
+
+      // Paleta vibrante para el confeti
+      const confettiColors = [
+        "#ec4899",
+        "#8b5cf6",
+        "#3b82f6",
+        "#10b981",
+        "#f59e0b",
+        "#fde047",
+      ];
+
+      // Lanza confeti desde coordenadas específicas (normalizadas de 0 a 1)
+      function launchConfettiAt(clientX, clientY) {
+        const originX = clientX / window.innerWidth;
+        const originY = clientY / window.innerHeight;
+
+        // Explosión principal
+        confetti({
+          particleCount: 65,
+          spread: 75,
+          origin: { x: originX, y: originY },
+          colors: confettiColors,
+          ticks: 220,
+          gravity: 1.1,
+          scalar: 1.05,
+          disableForReducedMotion: true,
+        });
+
+        // Destellos extra más pequeños y rápidos
+        confetti({
+          particleCount: 25,
+          spread: 110,
+          startVelocity: 35,
+          origin: { x: originX, y: originY },
+          colors: ["#ffffff", "#fde047"],
+          shapes: ["circle"],
+          scalar: 0.7,
+          disableForReducedMotion: true,
+        });
+      }
+
+      // Lanza confeti grande desde los lados y centro (para carga inicial y botón)
+      function launchGrandCelebration() {
+        const end = Date.now() + 600;
+
+        (function frame() {
+          confetti({
+            particleCount: 6,
+            angle: 60,
+            spread: 65,
+            origin: { x: 0.1, y: 0.7 },
+            colors: confettiColors,
+          });
+          confetti({
+            particleCount: 6,
+            angle: 120,
+            spread: 65,
+            origin: { x: 0.9, y: 0.7 },
+            colors: confettiColors,
+          });
+
+          if (Date.now() < end) {
+            requestAnimationFrame(frame);
+          }
+        })();
+      }
+
+      // Crea una onda visual en el punto exacto donde el usuario hizo clic
+      function createClickRipple(x, y) {
+        const ripple = document.createElement("div");
+        ripple.className = "click-ripple";
+        ripple.style.left = `${x}px`;
+        ripple.style.top = `${y}px`;
+        ripple.style.width = "140px";
+        ripple.style.height = "140px";
+        document.body.appendChild(ripple);
+
+        ripple.addEventListener("animationend", () => {
+          ripple.remove();
+        });
+      }
+
+      function updateCounter() {
+        celebrations++;
+        counterEl.textContent = celebrations;
+      }
+
+      // Evento al hacer clic en cualquier parte de la pantalla
+      document.addEventListener("pointerdown", (e) => {
+        // Si el clic fue en el botón, el evento del botón maneja la celebración grande
+        if (e.target.closest("#celebrate-btn")) return;
+
+        createClickRipple(e.clientX, e.clientY);
+        launchConfettiAt(e.clientX, e.clientY);
+        updateCounter();
+      });
+
+      // Evento específico del botón principal
+      celebrateBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const rect = celebrateBtn.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+
+        createClickRipple(centerX, centerY);
+        launchConfettiAt(centerX, centerY);
+        launchGrandCelebration();
+        updateCounter();
+      });
+
+      // ==========================================
+      // 3. INICIALIZACIÓN AL CARGAR LA PÁGINA
+      // ==========================================
+      window.addEventListener("load", () => {
+        initParticles();
+        animateAmbient();
+
+        // Pequeña pausa para que coincida con la entrada de la tarjeta
+        setTimeout(() => {
+          launchGrandCelebration();
+        }, 350);
+      });
+    </script>
+  </body>
+</html>
